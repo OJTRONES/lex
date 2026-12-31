@@ -7,7 +7,7 @@ Hermes provides the agent: models, tools, memory and skill system.
 Lex adds the desktop app, voice interface, visuals and its own skills.
 
 ## Status
-Developer preview. There is no one-step installer yet, so expect manual setup.
+Developer preview. `bash install.sh` installs the desktop app only (Electron runs with --no-sandbox). Hermes, the Python venv and the skills need manual setup.
 Needs Hermes Agent, Node/Electron, Python and API keys.
 Drawing, circle-to-search and window control are experimental.
 
