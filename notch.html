@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent;overflow:hidden;font-family:system-ui,sans-serif;user-select:none}
+#n{position:absolute;left:12px;right:12px;top:0;height:100px;padding:13px 18px 8px;background:#000;color:#fff;border-radius:0 0 30px 30px;box-shadow:0 10px 30px #3b9cff2e,0 0 0 1px #3b9cff2b inset;transform:translateY(-115%);opacity:0;transition:transform .55s cubic-bezier(.2,1.2,.3,1),opacity .3s}
+#n.on{transform:none;opacity:1}
+#tr{display:flex;align-items:center;gap:9px;height:20px}
+.eq{display:flex;gap:2px;align-items:flex-end;height:13px;flex:none}
+.eq i{width:3px;height:30%;background:#3b9cff;border-radius:1px;animation:q .8s infinite ease-in-out;animation-play-state:paused}
+#n.pl .eq i{animation-play-state:running}
+.eq i:nth-child(2){animation-delay:.25s}.eq i:nth-child(3){animation-delay:.5s}
+@keyframes q{0%,100%{height:25%}50%{height:100%}}
+#tw{flex:1;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:600}
+#tt{display:inline-block}
+#tt.mq{animation:mq 10s linear infinite}
+@keyframes mq{0%,12%{transform:none}88%,100%{transform:translateX(var(--d))}}
+#pr{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:10px;color:#8a929c}
+#bar{flex:1;height:3px;background:#ffffff22;border-radius:2px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#3b9cff;border-radius:2px}
+#bt{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:5px}
+.k{width:36px;height:34px;border:0;border-radius:50%;background:none;color:#cfd6de;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.k:hover{background:#ffffff1a;color:#fff}
+.k:active{transform:scale(.9)}
+.k svg{width:20px;height:20px;fill:currentColor}
+.k.m{width:44px;border-radius:17px;background:#3b9cff;color:#000}
+.k.m:hover{background:#6cb4ff;color:#000}
+#ps{display:none}#n.pl #ps{display:block}#n.pl #pp{display:none}
+#n.wt #tt{color:#6cb4ff}
+</style>
+<div id=n>
+<div id=tr><div class=eq><i></i><i></i><i></i></div><div id=tw><span id=tt></span></div></div>
+<div id=pr><span id=c1>0:00</span><div id=bar><i id=pf></i></div><span id=c2>0:00</span></div>
+<div id=bt>
+<button class=k id=b0><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button class=k id=b1><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16" font-size="7" font-weight="700" text-anchor="middle">10</text></svg></button>
+<button class="k m" id=b2><svg id=pp viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id=ps viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button class=k id=b3><svg viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></g><text x="12" y="16" font-size="7" font-weight="700" text-anchor="middle">10</text></svg></button>
+<button class=k id=b4><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+</div></div>
+<script>
+function $(x){return document.getElementById(x)}
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+window.lexNotch={show:function(){$('n').classList.add('on')},hide:function(){$('n').classList.remove('on')}};
+function cmd(c){console.log('lexnotch:'+c)}
+var bs=[['b0','prevtrack'],['b1','prev'],['b2','toggle'],['b3','next'],['b4','nexttrack']];
+bs.forEach(function(p){$(p[0]).onclick=function(){cmd(p[1])}});
+var last='';
+function poll(){fetch('/ipodget').then(function(r){return r.json()}).then(function(d){
+if(!d||!d.t)return;var n=$('n'),tt=$('tt');
+var x=d.w||d.t;if(x!==last){last=x;tt.className='';tt.style.removeProperty('--d');tt.textContent=x;
+setTimeout(function(){var o=tt.scrollWidth-$('tw').clientWidth;if(o>4){tt.style.setProperty('--d',(-o-8)+'px');tt.className='mq'}},50)}
+n.classList.toggle('pl',!!d.s);n.classList.toggle('wt',!!d.w);$('pf').style.width=(d.p*100)+'%';$('c1').textContent=fmt(d.c);$('c2').textContent=fmt(d.d)}).catch(function(){})}
+setInterval(poll,500);poll();
+</script>

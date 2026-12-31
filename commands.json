@@ -1,0 +1,216 @@
+[
+ {
+  "group": "Brain",
+  "items": [
+   {
+    "id": "model",
+    "label": "Model and provider",
+    "desc": "Pick the default model",
+    "cmd": "lexai model"
+   },
+   {
+    "id": "fallback",
+    "label": "Backup models",
+    "desc": "Used when the main model fails",
+    "cmd": "lexai fallback add"
+   },
+   {
+    "id": "auth",
+    "label": "Saved logins",
+    "desc": "List stored provider credentials",
+    "cmd": "lexai auth list"
+   }
+  ]
+ },
+ {
+  "group": "Capabilities",
+  "items": [
+   {
+    "id": "tools",
+    "label": "Tools, all platforms",
+    "desc": "Turn tools on or off globally",
+    "cmd": "lexai setup tools",
+    "pick": "Configure all platforms (global)"
+   },
+   {
+    "id": "toolkeys",
+    "label": "Tool API keys",
+    "desc": "Change a tool’s provider or key",
+    "cmd": "lexai setup tools",
+    "pick": "Reconfigure an existing tool"
+   },
+   {
+    "id": "metrics",
+    "label": "Shared metrics",
+    "desc": "Share anonymous usage numbers",
+    "cmd": "lexai setup tools",
+    "pick": "Configure shared metrics"
+   },
+   {
+    "id": "computer",
+    "label": "Computer control",
+    "desc": "Manage the computer-use backend",
+    "cmd": "lexai computer-use"
+   },
+   {
+    "id": "plugins",
+    "label": "Plugins",
+    "desc": "Manage and validate plugins",
+    "cmd": "lexai plugins"
+   },
+   {
+    "id": "skills",
+    "label": "Skills",
+    "desc": "Search, install and configure skills",
+    "cmd": "lexai skills"
+   },
+   {
+    "id": "mcp",
+    "label": "MCP servers",
+    "desc": "Manage MCP servers",
+    "cmd": "lexai mcp"
+   },
+   {
+    "id": "memory",
+    "label": "Memory provider",
+    "desc": "Configure external memory",
+    "cmd": "lexai memory"
+   },
+   {
+    "id": "browsermode",
+    "label": "Browser: headed / headless",
+    "desc": "Switch between a visible window and a hidden browser",
+    "cmd": "if grep -q '^AGENT_BROWSER_HEADED=1' ~/.lexai/.env; then sed -i '/^AGENT_BROWSER_HEADED=/d' ~/.lexai/.env; echo 'Browser is now HEADLESS (hidden).'; else echo 'AGENT_BROWSER_HEADED=1' >> ~/.lexai/.env; echo 'Browser is now HEADED (visible window).'; fi; pkill -f '[h]ermes gateway'; echo 'Gateway stopped. Close and reopen Lex to apply.'"
+   }
+  ]
+ },
+ {
+  "group": "Voice and channels",
+  "items": [
+   {
+    "id": "tts",
+    "label": "Voice output",
+    "desc": "Text to speech setup",
+    "cmd": "lexai setup tts"
+   },
+   {
+    "id": "gateway",
+    "label": "Messaging",
+    "desc": "Telegram, Discord, Slack: add a bot token",
+    "cmd": "lexai setup gateway"
+   },
+   {
+    "id": "whatsapp",
+    "label": "WhatsApp",
+    "desc": "Set up WhatsApp",
+    "cmd": "lexai whatsapp"
+   }
+  ]
+ },
+ {
+  "group": "System",
+  "items": [
+   {
+    "id": "terminal",
+    "label": "Command runner",
+    "desc": "Where commands run",
+    "cmd": "lexai setup terminal"
+   },
+   {
+    "id": "agent",
+    "label": "Agent behavior",
+    "desc": "Turns, reasoning, display",
+    "cmd": "lexai setup agent"
+   },
+   {
+    "id": "cron",
+    "label": "Scheduled jobs",
+    "desc": "Manage cron jobs",
+    "cmd": "lexai cron"
+   },
+   {
+    "id": "secrets",
+    "label": "Secret sources",
+    "desc": "Bitwarden or 1Password",
+    "cmd": "lexai secrets"
+   },
+   {
+    "id": "approvals",
+    "label": "Safety approvals",
+    "desc": "Review approval history",
+    "cmd": "lexai approvals"
+   },
+   {
+    "id": "update",
+    "label": "Update Lex",
+    "desc": "Install the latest version",
+    "cmd": "lexai update"
+   },
+   {
+    "id": "backup",
+    "label": "Back up Lex",
+    "desc": "Save a zip of ~/.lexai",
+    "cmd": "lexai backup"
+   },
+   {
+    "id": "doctor",
+    "label": "Health check",
+    "desc": "Check config and dependencies",
+    "cmd": "lexai doctor"
+   },
+   {
+    "id": "console",
+    "label": "Command console",
+    "desc": "Lex’s safe command console",
+    "cmd": "lexai console"
+   }
+  ]
+ },
+ {
+  "group": "Plugins",
+  "items": [
+   {
+    "id": "pl-install",
+    "label": "Install plugin",
+    "desc": "Type a name, owner/repo or Git URL",
+    "cmd": "read -rp \"Plugin name, owner/repo or Git URL: \" p; lexai plugins install \"$p\""
+   },
+   {
+    "id": "pl-search",
+    "label": "Search plugins",
+    "desc": "Search the curated catalog",
+    "cmd": "read -rp \"Search for: \" p; lexai plugins search \"$p\""
+   },
+   {
+    "id": "pl-browse",
+    "label": "Browse catalog",
+    "desc": "List every available plugin",
+    "cmd": "lexai plugins browse"
+   },
+   {
+    "id": "pl-list",
+    "label": "Installed plugins",
+    "desc": "See what you have and what is on",
+    "cmd": "lexai plugins list"
+   },
+   {
+    "id": "pl-enable",
+    "label": "Enable plugin",
+    "desc": "Turn on an installed plugin",
+    "cmd": "read -rp \"Plugin to enable: \" p; lexai plugins enable \"$p\""
+   },
+   {
+    "id": "pl-update",
+    "label": "Update plugins",
+    "desc": "Update every plugin that has an update",
+    "cmd": "lexai plugins update"
+   },
+   {
+    "id": "pl-remove",
+    "label": "Remove plugin",
+    "desc": "Uninstall a plugin by name",
+    "cmd": "read -rp \"Plugin to remove: \" p; lexai plugins remove \"$p\""
+   }
+  ]
+ }
+]

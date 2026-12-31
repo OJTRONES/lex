@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf-8>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:transparent;font-family:system-ui,sans-serif;user-select:none}
+.pod{position:fixed;inset:0;display:flex;flex-direction:column;gap:5%;padding:7%;border-radius:24px;background:linear-gradient(160deg,#f6f6f4,#c4c5c3 65%,#e4e4e2);box-shadow:inset 0 0 0 1px #fff9,inset 0 -4px 10px #0003}
+.scr{flex:0 0 42%;padding:3px;border-radius:9px;background:#111;box-shadow:0 0 0 2px #9a9a9a}
+.lcd{height:100%;padding:7px 9px;border-radius:6px;display:flex;flex-direction:column;color:#10242e;background:linear-gradient(#cfe7f4,#9ec4da);overflow:hidden}
+.top{display:flex;justify-content:space-between;font-size:10px;padding-bottom:3px;border-bottom:1px solid #10242e44}
+.ti{margin-top:8px;font-weight:700;font-size:14px;line-height:1.15;max-height:2.4em;overflow:hidden}
+.ar{margin-top:3px;font-size:11px;opacity:.75}
+.sp{flex:1}
+.pg{height:8px;border:1px solid #10242e;border-radius:4px;overflow:hidden;background:#ffffff66}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(#2f7ab0,#1b4f78)}
+.tm{display:flex;justify-content:space-between;font-size:9px;margin-top:3px}
+.wheel{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.ring{position:relative;height:100%;aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(#fff,#e9e9e7);box-shadow:inset 0 0 0 1px #0002,0 2px 6px #0003}
+.ctr{position:absolute;inset:33%;border-radius:50%;cursor:pointer;background:linear-gradient(#f3f3f1,#cfcfcc);box-shadow:inset 0 0 0 1px #0003}
+.b{position:absolute;background:none;border:0;cursor:pointer;color:#777;font-size:13px;padding:8px}
+.b:hover{color:#222}
+.l{left:5%;top:50%;transform:translateY(-50%)}
+.r{right:5%;top:50%;transform:translateY(-50%)}
+.d{bottom:4%;left:50%;transform:translateX(-50%)}
+.tl{left:19%;top:13%}
+.tr{right:19%;top:13%}
+</style>
+<div class=pod>
+<div class=scr><div class=lcd>
+<div class=top><span id=st></span><span id=cn></span></div>
+<div class=ti id=ti></div><div class=ar id=ar></div><div class=sp></div>
+<div class=pg><i id=pf></i></div>
+<div class=tm><span id=t1>0:00</span><span id=t2>0:00</span></div>
+</div></div>
+<div class=wheel><div class=ring>
+<button class="b l" id=pv>◀◀</button>
+<button class="b r" id=nx>▶▶</button>
+<button class="b tl" id=tp>|◀</button>
+<button class="b tr" id=tn>▶|</button>
+<button class="b d" id=pp>▶❚❚</button>
+<div class=ctr id=cc></div>
+</div></div></div>
+<video id=v style="display:none" playsinline></video>
+<script>
+var $=function(x){return document.getElementById(x)},D={};
+try{D=JSON.parse(decodeURIComponent(location.search.slice(3)))}catch(e){}
+var T=(D.tracks||[]).filter(function(t){return t&&t.file}),i=0,V=$('v');
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function show(){var t=T[i]||{};$('ti').textContent=t.title||'';$('ar').textContent=t.artist||'';$('cn').textContent=T.length>1?(i+1)+'/'+T.length:'…'}
+function load(){var t=T[i];if(!t)return;show();window.lg=1;V.src='/mfile?f='+encodeURIComponent(t.file);var p=V.play();if(p&&p.catch)p.catch(function(){})}
+function flash(){if(!D.wait)return;fetch('/ipodwait?w='+encodeURIComponent(D.wait)).catch(function(){});$('ar').textContent=D.wait;clearTimeout(window.fl);window.fl=setTimeout(show,2000)}
+function go(n){if(T.length<2){flash();return}{i=(i+n+T.length)%T.length;load()}}
+function prev(){if(V.currentTime>3)V.currentTime=0;else go(-1)}
+function seek(n){var d=V.duration||1e9;V.currentTime=Math.max(0,Math.min(d-0.3,V.currentTime+n))}
+function tog(){if(V.paused)V.play();else V.pause()}
+$('tp').onclick=prev;$('tn').onclick=function(){go(1)};$('pv').onclick=function(){seek(-10)};$('nx').onclick=function(){seek(10)};$('pp').onclick=$('cc').onclick=tog;
+V.onended=function(){go(1)};V.onplaying=function(){if(window.lg){window.lg=0;var t=T[i];if(t)fetch('/plog?f='+encodeURIComponent(t.file)+'&t='+encodeURIComponent(t.title||'')).catch(function(){})}};V.onplay=function(){$('st').textContent='▶'};V.onpause=function(){$('st').textContent='❚❚'};
+setInterval(function(){var d=V.duration||0;$('pf').style.width=(d?V.currentTime/d*100:0)+'%';$('t1').textContent=fmt(V.currentTime);$('t2').textContent=fmt(d)},400);
+function poll(){fetch('/ipodq').then(function(r){return r.json()}).then(function(q){q.forEach(function(t){if(!T.some(function(x){return x.file==t.file}))T.push(t)});show()}).catch(function(){})}
+setInterval(poll,3000);poll();
+addEventListener('message',function(e){try{var m=JSON.parse(e.data);if(m.func=='setVolume')V.volume=m.args[0]/100;else if(m.func=='ipod'){var c=m.cmd;if(c=='pause')V.pause();else if(c=='play')V.play();else if(c=='toggle')tog();else if(c=='next')seek(10);else if(c=='prev')seek(-10);else if(c=='nexttrack')go(1);else if(c=='prevtrack')prev();else if(c=='restart')V.currentTime=0}}catch(_){}});
+setInterval(function(){var t=T[i];if(!t)return;fetch('/ipodset?t='+encodeURIComponent(t.title||'')+'&p='+(V.duration?V.currentTime/V.duration:0)+'&c='+Math.floor(V.currentTime||0)+'&d='+Math.floor(V.duration||0)+'&s='+(V.paused?0:1)).catch(function(){})},1000);
+load();
+</script>

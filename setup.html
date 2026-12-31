@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{background:#000;color:#cff;font:14px sans-serif;padding:24px}
+select,input,button{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;background:#050b0d;color:#cff;border:1px solid #0cc;border-radius:6px}
+</style>
+<h2>Set up Lex</h2>
+<div id="model"><select id="p"></select><input id="u" placeholder="Base URL">
+<input id="k" type="password" placeholder="Model API key"><input id="m" placeholder="Model name"></div>
+<input id="stt" type="password" placeholder="OpenRouter key (speech to text)">
+<input id="fish" type="password" placeholder="Fish Audio key (voice)">
+<button id="s">Save</button><div id="msg"></div>
+<script>
+const {ipcRenderer:ipc}=require('electron');
+const list=require('./providers.json');
+const need=new URLSearchParams(location.search).get('need').split(',');
+for(const n in list) p.add(new Option(n));
+p.onchange=()=>u.value=list[p.value]; p.onchange();
+for(const id of ['model','stt','fish']) if(!need.includes(id)) document.getElementById(id).style.display='none';
+s.onclick=async()=>{
+  const v={url:u.value.trim(),key:k.value.trim(),model:m.value.trim(),stt:stt.value.trim(),fish:fish.value.trim()};
+  if((need.includes('model')&&!(v.url&&v.key&&v.model))||(need.includes('stt')&&!v.stt)||(need.includes('fish')&&!v.fish))
+    return msg.textContent='Fill in every field';
+  msg.textContent='Saving...';
+  msg.textContent=await ipc.invoke('setup-save',v);
+};
+</script>
