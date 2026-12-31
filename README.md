@@ -9,24 +9,35 @@ A voice-first desktop assistant with a holographic HUD, for X11.
 - Spoken replies with Fish Audio
 - Steer or stop a running task, and approve actions by voice
 
-### Visuals
-- Animated HUD, orb mode and a live thinking display
-- Popup windows for weather, search, charts, pictures, video and more
-- Full-screen chat mode
+### Interface
+- Holographic HUD with animated effects and a live thinking display
+- Floating orb mode and full-screen chat mode, switched by voice
+- A notch at the top of the screen (turn off with `LEX_NOTCH=0`)
+- Popup windows for research, with charts, lists, pictures and video
 
 ### Screen help (experimental)
 - Circle to search: hold Right Alt + Right Ctrl and circle anything
-- Draws, highlights and teaches on a whiteboard over your screen
+- Draws boxes, arrows, highlights and labels on your screen, using OCR to find text
+- Solves math, physics and chemistry problems on a whiteboard
+- Sketches diagrams such as cells, a water drop or a tree
 
-### Control
-- Move, resize, snap, minimize and close desktop windows
-- Play YouTube songs and videos
-- Runs tasks through Hermes tools, including from Telegram if you set it up
+### Music and video
+- Plays YouTube songs and videos, with an iPod-style player and a library
+- Pause, resume, seek, restart, mute and change volume by voice
+
+### Desktop control
+- Move, snap, tile, shake, minimize, maximize and close your windows
 
 ### Awareness
-- Knows the time, its recent history and your open windows
-- Checks its own health
-- Startup briefing if you ask for one, and a setup box for missing keys
+- Knows the time, its recent history, time away and your open windows
+- Checks its own health and can give a startup briefing
+
+### Settings panel (powered by Hermes)
+- Models, backup models, saved logins and secret sources
+- Tools, skills, plugins, MCP servers and memory providers
+- Messaging (Telegram, Discord, Slack, WhatsApp) and scheduled jobs
+- Voice output, browser mode, command runner and safety approvals
+- Update, backup, health check and command console
 
 ## Built on Hermes Agent
 Lex runs on [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research (MIT).
