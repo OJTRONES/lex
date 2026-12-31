@@ -155,6 +155,7 @@ app.whenReady().then(()=>{try{if(fs.existsSync(PY))sttWorker()}catch(e){}});
   win.on('focus',()=>clearTimeout(t));}
   win.on('closed',()=>{try{orb.destroy()}catch(e){}});
   require('http').createServer((q,r)=>{
+    if(!require('./guard')(q,r))return;
    const m=(q.url.match(/^\/mode(?:\/(full|orb))?$/)||[]);
    if(!m.length){r.statusCode=404;return r.end()}
    if(m[1]){if(q.method!='POST'){r.statusCode=405;return r.end()}m[1]=='orb'?enter():expand()}

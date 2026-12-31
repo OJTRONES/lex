@@ -987,7 +987,17 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def _bad(self):
+        h=self.headers; local=r'(https?://)?(127\.0\.0\.1|localhost)(:\d+)?'
+        ua=h.get('User-Agent',''); o=h.get('Origin')
+        ok=bool(re.fullmatch(local,h.get('Host','')))
+        if ok and 'Mozilla' in ua and 'Electron' not in ua:
+            ok=bool(re.fullmatch(local,o)) if o else h.get('Sec-Fetch-Site')!='cross-site'
+        if not ok: self._send(403,{'ok':False})
+        return not ok
+
     def do_GET(self):
+        if self._bad(): return
         if self.path.startswith('/health'):
             return self._send(200, {'ok': True, 'lex_pid': LEX.wm.lex_pid})
         if self.path.startswith('/win/list') or self.path == '/win':
@@ -995,6 +1005,7 @@ class H(BaseHTTPRequestHandler):
         self._send(404, {'ok': False})
 
     def do_POST(self):
+        if self._bad(): return
         try:
             n = int(self.headers.get('Content-Length') or 0)
             cmd = json.loads(self.rfile.read(n) or b'{}')

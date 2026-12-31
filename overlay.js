@@ -35,6 +35,7 @@ module.exports=function(envv,tell){
       if(+p.ttl>0)setTimeout(()=>{wstate=wstate.filter(x=>x.id!==id)},p.ttl*1000)};
     const port=+(envv('LEX_DRAW_PORT')||8671);
     const srv=http.createServer((q,r)=>{
+    if(!require('./guard')(q,r))return;
       let b='';q.on('data',c=>b+=c);
       q.on('end',()=>{
         try{
