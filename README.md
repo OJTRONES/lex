@@ -3,7 +3,7 @@
 
 A voice-first desktop assistant with a holographic HUD, for X11.
 
-![Lex in action](docs/lex.png)
+![Lex in action](docs/lex-hud.png)
 
 ## Features
 ### Voice
