@@ -3,6 +3,8 @@
 
 A voice-first desktop assistant with a holographic HUD, for X11.
 
+![Lex in action](docs/lex.png)
+
 ## Features
 ### Voice
 - Hold Right Ctrl to talk, from anywhere on the desktop
