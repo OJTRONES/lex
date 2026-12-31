@@ -39,6 +39,18 @@ A voice-first desktop assistant with a holographic HUD, for X11.
 - Voice output, browser mode, command runner and safety approvals
 - Update, backup, health check and command console
 
+### More
+- Type to Lex as well as talk, with file attachments
+- Starts Hermes by itself if it is off
+- Keeps one conversation per day and welcomes you back when you reopen it
+- Reasoning stays viewable in chat mode
+- Weather, schedule, stats, search, chart, list and table windows
+- Sound and scan-in animations when windows open
+- Playful window moves such as shake and dodge
+- Local event log so Lex can tell you when it was started or closed
+- First-run setup box for missing API keys
+- Local servers block requests from other websites
+
 ## Built on Hermes Agent
 Lex runs on [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research (MIT).
 Hermes provides the agent, tools, memory and skill system. Lex adds the desktop app, voice, visuals and its own skills.
