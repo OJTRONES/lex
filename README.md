@@ -58,8 +58,7 @@ Lex runs on [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous
 Hermes provides the agent, tools, memory and skill system. Lex adds the desktop app, voice, visuals and its own skills.
 
 ## Install
-Developer preview. `bash install.sh` installs the desktop app only (Electron runs with --no-sandbox).
-Hermes, the Python venv and the skills need manual setup.
+Run `bash install.sh` (Debian or Ubuntu, X11). It installs Hermes and dependencies; enter API keys in Lex. Untested on a fresh PC.
 
 ## Requirements
 - Linux with X11 (built and used on LXQt with Openbox)
